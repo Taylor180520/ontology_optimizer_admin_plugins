@@ -1,0 +1,72 @@
+{
+  "version": "2026-03-19",
+  "entities": {
+    "expert": {
+      "required": ["name", "role", "domainTags", "email"],
+      "enums": {
+        "role": ["admin", "expert"],
+        "status": ["active", "inactive"]
+      },
+      "defaults": {
+        "role": "expert",
+        "status": "active",
+        "dailyQuota": 5,
+        "dailyCompleted": 0,
+        "totalAssigned": 0,
+        "totalCompleted": 0,
+        "totalSkipped": 0,
+        "responseRate": 0,
+        "avgResponseTimeHours": 0,
+        "domainTags": []
+      },
+      "validation": {
+        "dailyQuotaMin": 1,
+        "domainTagsMinLength": 1,
+        "contactChannelRequired": false,
+        "emailRequired": true
+      }
+    },
+    "question": {
+      "required": ["title", "sourceType", "businessDomain", "content", "options"],
+      "enums": {
+        "sourceType": ["structure", "inference", "runtime"],
+        "status": ["pending", "consensus_reached", "closed"],
+        "finalResult": ["correct", "error"],
+        "elementType": ["entity", "property", "relation"]
+      },
+      "defaults": {
+        "status": "pending",
+        "targetConsensus": 80,
+        "options": []
+      },
+      "validation": {
+        "targetConsensusRange": [50, 100],
+        "titleMinLength": 1,
+        "contentMinLength": 10,
+        "optionsMinLength": 1,
+        "traceSnapshotRequiredForRuntime": false
+      }
+    },
+    "task": {
+      "required": ["questionId", "expertId"],
+      "enums": {
+        "assignmentStatus": ["assigned", "replied", "skipped", "expired"],
+        "feedbackValue": ["correct", "error", "skip"],
+        "priority": ["low", "medium", "high", "critical"]
+      },
+      "defaults": {
+        "assignmentStatus": "assigned",
+        "notificationSent": false,
+        "reminderCount": 0
+      },
+      "references": {
+        "questionId": "question",
+        "expertId": "expert"
+      },
+      "validation": {
+        "feedbackRequiredWhenReplied": true,
+        "noDuplicateAssignment": true
+      }
+    }
+  }
+}

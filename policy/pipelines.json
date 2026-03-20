@@ -1,0 +1,53 @@
+{
+  "version": "2026-03-19",
+  "question": {
+    "field": "status",
+    "default": "pending",
+    "stages": ["pending", "consensus_reached", "closed"],
+    "terminalStages": ["closed"],
+    "aliases": {
+      "pending": "pending",
+      "待定论": "pending",
+      "consensus_reached": "consensus_reached",
+      "已定论": "consensus_reached",
+      "reached": "consensus_reached",
+      "closed": "closed",
+      "已关闭": "closed"
+    },
+    "transitions": {
+      "pending": ["consensus_reached", "closed"],
+      "consensus_reached": ["closed"],
+      "closed": ["closed"]
+    },
+    "consensus": {
+      "defaultThreshold": 80,
+      "minReplies": 3,
+      "calculation": "percentage_of_majority"
+    }
+  },
+  "task": {
+    "field": "assignmentStatus",
+    "default": "assigned",
+    "stages": ["assigned", "replied", "skipped", "expired"],
+    "terminalStages": ["replied", "skipped", "expired"],
+    "transitions": {
+      "assigned": ["replied", "skipped", "expired"],
+      "replied": ["replied"],
+      "skipped": ["skipped"],
+      "expired": ["expired"]
+    },
+    "sla": {
+      "defaultDueHours": 48,
+      "reminderHours": 24
+    }
+  },
+  "expert": {
+    "field": "status",
+    "default": "active",
+    "stages": ["active", "inactive"],
+    "quota": {
+      "defaultDailyQuota": 5,
+      "resetTime": "00:00"
+    }
+  }
+}

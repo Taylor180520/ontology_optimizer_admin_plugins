@@ -1,0 +1,60 @@
+{
+  "id": "ontology-optimizer-admin",
+  "name": "Ontology Optimizer Admin",
+  "description": "Ontology quality assurance engine that builds a sustainable optimization loop through expert collaboration, question distribution, and consensus-driven validation.",
+  "version": "0.1.0",
+  "skills": [
+    "./skills"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dataDir": {
+        "type": "string",
+        "description": "Directory holding state.json + events.jsonl (absolute; if relative, resolved relative to agents.defaults.workspace).",
+        "default": "./ontology-optimizer-data"
+      },
+      "stateFile": {
+        "type": "string",
+        "description": "Override state file name (default: state.json)."
+      },
+      "eventsFile": {
+        "type": "string",
+        "description": "Override events file name (default: events.jsonl)."
+      },
+      "defaultOrgId": {
+        "type": "string",
+        "description": "Default org/tenant id applied to records when orgId is omitted."
+      },
+      "defaultVisibility": {
+        "type": "string",
+        "enum": ["private", "team", "public"],
+        "description": "Default logical visibility for records when omitted.",
+        "default": "private"
+      }
+    }
+  },
+  "uiHints": {
+    "dataDir": {
+      "label": "Data directory",
+      "placeholder": "./ontology-optimizer-data"
+    },
+    "stateFile": {
+      "label": "State filename",
+      "placeholder": "state.json"
+    },
+    "eventsFile": {
+      "label": "Events filename",
+      "placeholder": "events.jsonl"
+    },
+    "defaultOrgId": {
+      "label": "Default org id",
+      "placeholder": "ontology-team"
+    },
+    "defaultVisibility": {
+      "label": "Default visibility",
+      "placeholder": "private"
+    }
+  }
+}
